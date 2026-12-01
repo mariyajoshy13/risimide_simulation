@@ -1,2 +1,2 @@
 
-VLSI (Very Large Scale Integration) is the process of designing and packing millions—or even billions—of microscopic transistors onto a single tiny silicon microchip. Every smartphone processor, laptop CPU, memory chip, and AI accelerator is built using VLSI technology.
+VLSI (Very Large Scale Integration) is the process of designing and packing millions—or even billions—of microscopic transistors onto a single tiny silicon microchip. Every smartphone processor, laptop CPU, memory chip, and AI accelerator is built using VLSI technology.,hjmhn
