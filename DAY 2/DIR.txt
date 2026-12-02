@@ -1,55 +1,35 @@
 #include "halo.h"
  
- /* RGB LED Control Macros */
- #define RGB_R_ON()   WRITE_REGISTER(0x10180400, 1)
- #define RGB_R_OFF()  WRITE_REGISTER(0x10180400, 0)
+ #define GPIO_DIR    0x100C0000
+ #define RED_LED     0x10080004
+ #define YELLOW_LED  0x10080008
+ #define GREEN_LED   0x10080010
  
- #define RGB_G_ON()   WRITE_REGISTER(0x10180100, 1)
- #define RGB_G_OFF()  WRITE_REGISTER(0x10180100, 0)
- 
- #define RGB_B_ON()   WRITE_REGISTER(0x10180200, 1)
- #define RGB_B_OFF()  WRITE_REGISTER(0x10180200, 0)
- 
- /* Function to turn OFF all RGB LEDs */
- static void rgb_off(void)
+ void delay(void)
  {
-     RGB_R_OFF();
-     RGB_G_OFF();
-     RGB_B_OFF();
+     delay_us(500);
  }
  
  int fw_main(void)
  {
-     /* Configure GPIO1 pins 22, 23 and 24 as outputs */
-     WRITE_REGISTER(0x101C0000,
-                    READ_REGISTER(0x101C0000) | 0x01C0);
+     WRITE_REGISTER(GPIO_DIR, 0x07);
  
      while (1)
      {
-         /* RED LED ON */
-         rgb_off();
-         RGB_R_ON();
-         delay_us(50);
+         WRITE_REGISTER(RED_LED, 1);
+         WRITE_REGISTER(YELLOW_LED, 0);
+         WRITE_REGISTER(GREEN_LED, 0);
+         delay();
  
-         /* GREEN LED ON */
-         rgb_off();
-         RGB_G_ON();
-         delay_us(50);
+         WRITE_REGISTER(RED_LED, 0);
+         WRITE_REGISTER(YELLOW_LED, 1);
+         WRITE_REGISTER(GREEN_LED, 0);
+         delay();
  
-         /* BLUE LED ON */
-         rgb_off();
-         RGB_B_ON();
-         delay_us(50);
- 
-         /* MAGENTA LED ON (RED + BLUE) */
-         rgb_off();
-         RGB_R_ON();
-         RGB_B_ON();
-         delay_us(500);
- 
-         /* ALL RGB LEDs OFF */
-         rgb_off();
-         delay_us(50);
+         WRITE_REGISTER(RED_LED, 0);
+         WRITE_REGISTER(YELLOW_LED, 0);
+         WRITE_REGISTER(GREEN_LED, 1);
+         delay();
      }
  
      return 0;
